@@ -283,6 +283,11 @@
         "executionId": "e597df23-58fe-4fdb-924f-6734d6902f15",
         "chatSessionId": "sess_5f58fcc1-e28e-4f43-b426-454a7af4e270",
         "timestamp": 1798524363110
+      },
+      {
+        "executionId": "b4f02679-cdcd-4d74-b25b-62606146b42c",
+        "chatSessionId": "sess_5f58fcc1-e28e-4f43-b426-454a7af4e270",
+        "timestamp": 1798641793558
       }
     ],
     "8.2 決定した言語・フレームワークで、開発の準備をする": [
@@ -297,6 +302,26 @@
         "executionId": "45ef5e31-6f41-4371-a148-e5901264ec71",
         "chatSessionId": "sess_5f58fcc1-e28e-4f43-b426-454a7af4e270",
         "timestamp": 1798523534454
+      },
+      {
+        "executionId": "0a6c78ed-0e8d-40ad-b028-84db0fdeca56",
+        "chatSessionId": "sess_5f58fcc1-e28e-4f43-b426-454a7af4e270",
+        "timestamp": 1798643718620
+      },
+      {
+        "executionId": "0a6c78ed-0e8d-40ad-b028-84db0fdeca56",
+        "chatSessionId": "sess_5f58fcc1-e28e-4f43-b426-454a7af4e270",
+        "timestamp": 1798643744318
+      },
+      {
+        "executionId": "724e0bb6-176d-4793-be54-cca5ce9eec28",
+        "chatSessionId": "sess_5f58fcc1-e28e-4f43-b426-454a7af4e270",
+        "timestamp": 1798644597107
+      },
+      {
+        "executionId": "724e0bb6-176d-4793-be54-cca5ce9eec28",
+        "chatSessionId": "sess_5f58fcc1-e28e-4f43-b426-454a7af4e270",
+        "timestamp": 1798644624992
       }
     ],
     "9.2 ログイン・認証を実装する": [
@@ -304,6 +329,11 @@
         "executionId": "45ef5e31-6f41-4371-a148-e5901264ec71",
         "chatSessionId": "sess_5f58fcc1-e28e-4f43-b426-454a7af4e270",
         "timestamp": 1798523534564
+      },
+      {
+        "executionId": "ba483ccb-c5c7-4d67-917d-6d403b625a29",
+        "chatSessionId": "sess_5f58fcc1-e28e-4f43-b426-454a7af4e270",
+        "timestamp": 1798649476119
       }
     ],
     "9.3 メッセージ等のデータ保存を実装する": [
@@ -311,6 +341,36 @@
         "executionId": "45ef5e31-6f41-4371-a148-e5901264ec71",
         "chatSessionId": "sess_5f58fcc1-e28e-4f43-b426-454a7af4e270",
         "timestamp": 1798523534667
+      },
+      {
+        "executionId": "0a6c78ed-0e8d-40ad-b028-84db0fdeca56",
+        "chatSessionId": "sess_5f58fcc1-e28e-4f43-b426-454a7af4e270",
+        "timestamp": 1798643683115
+      },
+      {
+        "executionId": "0a6c78ed-0e8d-40ad-b028-84db0fdeca56",
+        "chatSessionId": "sess_5f58fcc1-e28e-4f43-b426-454a7af4e270",
+        "timestamp": 1798643711704
+      },
+      {
+        "executionId": "724e0bb6-176d-4793-be54-cca5ce9eec28",
+        "chatSessionId": "sess_5f58fcc1-e28e-4f43-b426-454a7af4e270",
+        "timestamp": 1798644562161
+      },
+      {
+        "executionId": "724e0bb6-176d-4793-be54-cca5ce9eec28",
+        "chatSessionId": "sess_5f58fcc1-e28e-4f43-b426-454a7af4e270",
+        "timestamp": 1798644596471
+      },
+      {
+        "executionId": "8b5566f9-ab25-41be-9b47-d01134a992f6",
+        "chatSessionId": "sess_5f58fcc1-e28e-4f43-b426-454a7af4e270",
+        "timestamp": 1798649149494
+      },
+      {
+        "executionId": "8b5566f9-ab25-41be-9b47-d01134a992f6",
+        "chatSessionId": "sess_5f58fcc1-e28e-4f43-b426-454a7af4e270",
+        "timestamp": 1798649172972
       }
     ],
     "9.4 選択したプラットフォーム向けの画面を実装する": [
@@ -318,6 +378,26 @@
         "executionId": "45ef5e31-6f41-4371-a148-e5901264ec71",
         "chatSessionId": "sess_5f58fcc1-e28e-4f43-b426-454a7af4e270",
         "timestamp": 1798523534790
+      },
+      {
+        "executionId": "0a6c78ed-0e8d-40ad-b028-84db0fdeca56",
+        "chatSessionId": "sess_5f58fcc1-e28e-4f43-b426-454a7af4e270",
+        "timestamp": 1798643747935
+      },
+      {
+        "executionId": "0a6c78ed-0e8d-40ad-b028-84db0fdeca56",
+        "chatSessionId": "sess_5f58fcc1-e28e-4f43-b426-454a7af4e270",
+        "timestamp": 1798643811316
+      },
+      {
+        "executionId": "724e0bb6-176d-4793-be54-cca5ce9eec28",
+        "chatSessionId": "sess_5f58fcc1-e28e-4f43-b426-454a7af4e270",
+        "timestamp": 1798644625358
+      },
+      {
+        "executionId": "724e0bb6-176d-4793-be54-cca5ce9eec28",
+        "chatSessionId": "sess_5f58fcc1-e28e-4f43-b426-454a7af4e270",
+        "timestamp": 1798644673102
       }
     ],
     "10. 実装内容を検証する": [
@@ -325,6 +405,16 @@
         "executionId": "45ef5e31-6f41-4371-a148-e5901264ec71",
         "chatSessionId": "sess_5f58fcc1-e28e-4f43-b426-454a7af4e270",
         "timestamp": 1798523534906
+      },
+      {
+        "executionId": "ba483ccb-c5c7-4d67-917d-6d403b625a29",
+        "chatSessionId": "sess_5f58fcc1-e28e-4f43-b426-454a7af4e270",
+        "timestamp": 1798649490811
+      },
+      {
+        "executionId": "ba483ccb-c5c7-4d67-917d-6d403b625a29",
+        "chatSessionId": "sess_5f58fcc1-e28e-4f43-b426-454a7af4e270",
+        "timestamp": 1798649761743
       }
     ],
     "11. ホスティングへ配置する": [
@@ -388,6 +478,39 @@
         "executionId": "45ef5e31-6f41-4371-a148-e5901264ec71",
         "chatSessionId": "sess_5f58fcc1-e28e-4f43-b426-454a7af4e270",
         "timestamp": 1798523921428
+      }
+    ],
+    "8.2 React + Vite(TypeScript)の準備": [
+      {
+        "executionId": "5351a5bc-2498-4f11-91a6-cc0b2dfbb1da",
+        "chatSessionId": "sess_5f58fcc1-e28e-4f43-b426-454a7af4e270",
+        "timestamp": 1798642099976
+      },
+      {
+        "executionId": "1bb9a9d8-855d-4a89-a763-a394684b4e85",
+        "chatSessionId": "sess_5f58fcc1-e28e-4f43-b426-454a7af4e270",
+        "timestamp": 1798643155529
+      }
+    ],
+    "8. 開発環境を整備する": [
+      {
+        "executionId": "1bb9a9d8-855d-4a89-a763-a394684b4e85",
+        "chatSessionId": "sess_5f58fcc1-e28e-4f43-b426-454a7af4e270",
+        "timestamp": 1798643155900
+      }
+    ],
+    "9. チャット機能を実装する": [
+      {
+        "executionId": "ba483ccb-c5c7-4d67-917d-6d403b625a29",
+        "chatSessionId": "sess_5f58fcc1-e28e-4f43-b426-454a7af4e270",
+        "timestamp": 1798649476440
+      }
+    ],
+    "11. GitHub に push し、Vercel に接続して環境変数を設定する": [
+      {
+        "executionId": "9cd25a11-7681-45ca-8e32-dac6679336d7",
+        "chatSessionId": "sess_5f58fcc1-e28e-4f43-b426-454a7af4e270",
+        "timestamp": 1798650731084
       }
     ]
   }

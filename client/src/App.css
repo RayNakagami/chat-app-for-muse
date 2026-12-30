@@ -1,0 +1,190 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  background: #fff;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 1rem;
+  background: #2563eb;
+  color: #fff;
+}
+
+.header h1,
+.nickname-screen h1 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.header-user {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.header-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 12rem;
+}
+
+button.link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #fff;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.nickname-screen {
+  margin: auto;
+  padding: 1.5rem;
+  width: 100%;
+  max-width: 420px;
+}
+
+.nickname-screen h1 {
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.nickname-panel {
+  padding: 0.8rem 1rem;
+  background: #eff6ff;
+  border-bottom: 1px solid #dbeafe;
+}
+
+.nickname-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.nickname-form input {
+  padding: 0.5rem 0.7rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+}
+
+.nickname-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 6px;
+  background: #2563eb;
+  color: #fff;
+  cursor: pointer;
+}
+
+button:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
+
+button.secondary {
+  background: #e5e7eb;
+  color: #1f2937;
+}
+
+.error-banner {
+  padding: 0.5rem 1rem;
+  background: #fee2e2;
+  color: #991b1b;
+  border-bottom: 1px solid #fecaca;
+  overflow-wrap: anywhere;
+}
+
+.messages {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+.status {
+  margin: auto;
+  color: #6b7280;
+  text-align: center;
+}
+
+.message {
+  max-width: 80%;
+  padding: 0.5rem 0.8rem;
+  border-radius: 12px;
+}
+
+.message.other {
+  align-self: flex-start;
+  background: #e5e7eb;
+}
+
+.message.own {
+  align-self: flex-end;
+  background: #dbeafe;
+}
+
+.message-meta {
+  display: flex;
+  gap: 0.6rem;
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+.message-name {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.message-body {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.composer {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-end;
+  padding: 0.6rem 1rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+.composer-field {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.composer textarea {
+  resize: none;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+}
+
+.counter {
+  align-self: flex-end;
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+@media (max-width: 480px) {
+  .message {
+    max-width: 90%;
+  }
+}
