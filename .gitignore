@@ -6,3 +6,6 @@
 # Dependencies and build output
 node_modules
 dist
+
+# 仕様ファイルはGitで管理しない
+.kiro/specs/
