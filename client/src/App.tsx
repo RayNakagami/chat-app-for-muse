@@ -1,11 +1,18 @@
-import { useEffect, useRef, useState } from 'react'
-import type { FormEvent, KeyboardEvent } from 'react'
-import { useMessages } from './hooks/useMessages'
+import { useEffect, useState } from 'react'
+import type { FormEvent } from 'react'
+import RoomEntry from './RoomEntry'
+import RoomView from './RoomView'
+import { getRoom } from './lib/rooms'
+import {
+  getRoomIdFromUrl,
+  isValidRoomId,
+  setRoomIdInUrl,
+  subscribeToUrlChange,
+} from './lib/roomUrl'
 import './App.css'
 
 const NICKNAME_KEY = 'chat.nickname'
 const MAX_NICKNAME = 30
-const MAX_BODY = 1000
 
 function loadNickname(): string {
   try {
@@ -13,17 +20,6 @@ function loadNickname(): string {
   } catch {
     return ''
   }
-}
-
-function formatTime(iso: string): string {
-  const d = new Date(iso)
-  if (Number.isNaN(d.getTime())) return ''
-  return d.toLocaleString('ja-JP', {
-    month: 'numeric',
-    day: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-  })
 }
 
 function NicknameForm({
@@ -70,17 +66,56 @@ function NicknameForm({
   )
 }
 
+interface RoomLookup {
+  id: string
+  name: string | null
+  error: string | null
+}
+
 function App() {
-  const { messages, send, error, loading } = useMessages()
   const [nickname, setNickname] = useState<string>(loadNickname)
   const [editing, setEditing] = useState(false)
-  const [text, setText] = useState('')
-  const [sending, setSending] = useState(false)
-  const listEndRef = useRef<HTMLDivElement>(null)
+  const [urlRoomId, setUrlRoomId] = useState<string | null>(getRoomIdFromUrl)
+  const [lookup, setLookup] = useState<RoomLookup | null>(null)
+
+  useEffect(() => subscribeToUrlChange(() => setUrlRoomId(getRoomIdFromUrl())), [])
+
+  const urlRoomValid = urlRoomId !== null && isValidRoomId(urlRoomId)
 
   useEffect(() => {
-    listEndRef.current?.scrollIntoView({ block: 'end' })
-  }, [messages.length, loading])
+    if (urlRoomId === null || !isValidRoomId(urlRoomId)) return
+    let active = true
+    getRoom(urlRoomId)
+      .then((room) => {
+        if (active)
+          setLookup({
+            id: urlRoomId,
+            name: room?.name ?? null,
+            error: room ? null : '部屋が見つかりません。',
+          })
+      })
+      .catch((e: unknown) => {
+        if (active)
+          setLookup({
+            id: urlRoomId,
+            name: null,
+            error: e instanceof Error ? e.message : '部屋を取得できませんでした。',
+          })
+      })
+    return () => {
+      active = false
+    }
+  }, [urlRoomId])
+
+  const enterRoom = (id: string) => {
+    setRoomIdInUrl(id)
+    setUrlRoomId(id)
+  }
+
+  const leaveRoom = () => {
+    setRoomIdInUrl(null)
+    setUrlRoomId(null)
+  }
 
   const saveNickname = (name: string) => {
     try {
@@ -92,21 +127,38 @@ function App() {
     setEditing(false)
   }
 
-  const submit = async () => {
-    const body = text
-    if (sending || !body.trim() || body.length > MAX_BODY) return
-    setSending(true)
-    setText('')
-    const ok = await send(nickname, body)
-    if (!ok) setText(body)
-    setSending(false)
-  }
-
-  const handleKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
-    if (e.key !== 'Enter' || e.shiftKey) return
-    if (e.nativeEvent.isComposing || e.keyCode === 229) return
-    e.preventDefault()
-    void submit()
+  const lookupDone = lookup !== null && lookup.id === urlRoomId
+  let body
+  if (urlRoomId === null) {
+    body = <RoomEntry key="entry" onEnter={enterRoom} />
+  } else if (!urlRoomValid) {
+    body = (
+      <RoomEntry
+        key={`invalid:${urlRoomId}`}
+        onEnter={enterRoom}
+        initialError="部屋IDの形式が正しくありません。"
+      />
+    )
+  } else if (!lookupDone) {
+    body = <p className="status">部屋を確認しています…</p>
+  } else if (lookup.name === null) {
+    body = (
+      <RoomEntry
+        key={`error:${urlRoomId}`}
+        onEnter={enterRoom}
+        initialError={lookup.error ?? '部屋が見つかりません。'}
+      />
+    )
+  } else {
+    body = (
+      <RoomView
+        key={urlRoomId}
+        roomId={urlRoomId}
+        roomName={lookup.name}
+        nickname={nickname}
+        onLeave={leaveRoom}
+      />
+    )
   }
 
   if (!nickname) {
@@ -142,57 +194,7 @@ function App() {
         </div>
       )}
 
-      {error && (
-        <div className="error-banner" role="alert">
-          エラー: {error}
-        </div>
-      )}
-
-      <main className="messages" aria-live="polite">
-        {loading && <p className="status">読み込み中…</p>}
-        {!loading && messages.length === 0 && (
-          <p className="status">まだメッセージがありません。最初のメッセージを送ってみましょう。</p>
-        )}
-        {messages.map((m) => {
-          const own = m.nickname === nickname
-          return (
-            <div key={m.id} className={`message ${own ? 'own' : 'other'}`}>
-              <div className="message-meta">
-                <span className="message-name">{m.nickname}</span>
-                <time dateTime={m.created_at}>{formatTime(m.created_at)}</time>
-              </div>
-              <div className="message-body">{m.body}</div>
-            </div>
-          )
-        })}
-        <div ref={listEndRef} />
-      </main>
-
-      <form
-        className="composer"
-        onSubmit={(e) => {
-          e.preventDefault()
-          void submit()
-        }}
-      >
-        <div className="composer-field">
-          <textarea
-            value={text}
-            onChange={(e) => setText(e.target.value)}
-            onKeyDown={handleKeyDown}
-            maxLength={MAX_BODY}
-            rows={2}
-            placeholder="メッセージを入力(Enterで送信、Shift+Enterで改行)"
-            aria-label="メッセージ"
-          />
-          <span className="counter">
-            {text.length} / {MAX_BODY}
-          </span>
-        </div>
-        <button type="submit" disabled={sending || !text.trim()}>
-          送信
-        </button>
-      </form>
+      {body}
     </div>
   )
 }
